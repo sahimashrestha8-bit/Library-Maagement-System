@@ -1,0 +1,28 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Member Dashboard{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center;">
+    <h2>Member Dashboard</h2>
+    <a href="{% url 'logout' %}" style="color: #e74c3c; text-decoration: none;">Logout</a>
+</div>
+
+<p>Welcome, {{ user.username }}! You are logged in as a member.</p>
+
+<div style="margin-top: 30px;">
+    <h3>Quick Links</h3>
+    <ul style="list-style: none; padding: 0;">
+        <li style="margin: 10px 0;">
+            <a href="{% url 'available_books' %}" style="color: #3498db;">
+                Browse Available Books
+            </a>
+        </li>
+        <li style="margin: 10px 0;">
+            <a href="{% url 'member_borrowed_books' %}" style="color: #3498db;">
+                My Borrowed Books
+            </a>
+        </li>
+    </ul>
+</div>
+{% endblock %}

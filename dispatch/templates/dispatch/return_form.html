@@ -1,0 +1,48 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}Return Book{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Return Book</h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <strong>Book:</strong> {{ borrow_record.book.title }}<br>
+                        <strong>Member:</strong> {{ borrow_record.member.member_id }}<br>
+                        <strong>Borrow Date:</strong> {{ borrow_record.borrow_date|date:"M d, Y" }}<br>
+                        <strong>Due Date:</strong> {{ borrow_record.due_date|date:"M d, Y" }}
+                    </div>
+                    
+                    <form method="POST">
+                        {% csrf_token %}
+                        {% for field in form %}
+                            <div class="mb-3">
+                                <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                                {% if field.field.widget.input_type == 'textarea' %}
+                                    {{ field }}
+                                {% else %}
+                                    {{ field }}
+                                {% endif %}
+                                {% if field.errors %}
+                                    <div class="alert alert-danger mt-2">
+                                        {{ field.errors }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'borrow_list' %}" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-success">Return Book</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

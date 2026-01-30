@@ -1,0 +1,99 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}Borrow Records{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2>Borrow Records</h2>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{% url 'borrow_book' %}" class="btn btn-primary">Issue New Book</a>
+        </div>
+    </div>
+
+    {% if active_borrows %}
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Active Borrows</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Member ID</th>
+                            <th>Book Title</th>
+                            <th>Borrow Date</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in active_borrows %}
+                        <tr>
+                            <td>{{ record.member.member_id }}</td>
+                            <td>{{ record.book.title }}</td>
+                            <td>{{ record.borrow_date|date:"M d, Y" }}</td>
+                            <td>{{ record.due_date|date:"M d, Y" }}</td>
+                            <td>
+                                {% if record.is_overdue %}
+                                    <span class="badge bg-danger">Overdue</span>
+                                {% else %}
+                                    <span class="badge bg-warning">Active</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{% url 'borrow_detail' record.pk %}" class="btn btn-sm btn-info">View</a>
+                                <a href="{% url 'return_book' record.pk %}" class="btn btn-sm btn-success">Return</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if returned_borrows %}
+    <div class="card">
+        <div class="card-header bg-secondary text-white">
+            <h5 class="mb-0">Returned Books</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Member ID</th>
+                            <th>Book Title</th>
+                            <th>Borrow Date</th>
+                            <th>Return Date</th>
+                            <th>Days Borrowed</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in returned_borrows %}
+                        <tr>
+                            <td>{{ record.member.member_id }}</td>
+                            <td>{{ record.book.title }}</td>
+                            <td>{{ record.borrow_date|date:"M d, Y" }}</td>
+                            <td>{{ record.return_date|date:"M d, Y" }}</td>
+                            <td>{{ record.days_borrowed }}</td>
+                            <td>
+                                <a href="{% url 'borrow_detail' record.pk %}" class="btn btn-sm btn-info">View</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
